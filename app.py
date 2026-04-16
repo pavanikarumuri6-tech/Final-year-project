@@ -14,7 +14,7 @@ data = pd.read_csv("MentalDisorder.csv")
 data = data.drop("Patient Number", axis=1)
 
 # Remove extra spaces
-data = data.apply(lambda x: x.str.strip() if x.dtype == "object" else x)
+data = data.apply(lambda x: x.str.strip().str.upper() if x.dtype == "object" else x)
 
 # Keep original text for UI
 data_ui = data.copy()
